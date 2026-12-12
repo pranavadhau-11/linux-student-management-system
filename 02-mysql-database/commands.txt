@@ -1,0 +1,101 @@
+
+# =====================================================
+# MODULE 02: MYSQL DATABASE CONFIGURATION
+# Project: Linux Student Management System
+# OS: RHEL 9
+# Database: MySQL 8.4
+# =====================================================
+
+# 1. Install MySQL Repository
+sudo dnf install -y https://repo.mysql.com/mysql84-community-release-el9-4.noarch.rpm
+
+# 2. Install MySQL Server
+sudo dnf install -y mysql-community-server
+
+# 3. Start and Enable MySQL Service
+sudo systemctl enable --now mysqld
+
+# 4. Check MySQL Service Status
+sudo systemctl status mysqld
+
+# 5. Find Temporary Root Password
+sudo grep 'temporary password' /var/log/mysqld.log
+
+# 6. Login to MySQL
+mysql -u root -p
+
+# 7. Change MySQL Root Password
+ALTER USER 'root'@'localhost'
+IDENTIFIED BY 'Your_Strong_Password';
+
+# 8. Create Student Database
+CREATE DATABASE student_portal;
+
+# 9. Create Application User
+CREATE USER 'studentapp'@'localhost'
+IDENTIFIED BY 'Your_Application_Password';
+
+# 10. Grant Database Permissions
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON student_portal.*
+TO 'studentapp'@'localhost';
+
+# 11. Select Database
+USE student_portal;
+
+# 12. Create Students Table
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    course VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+# 13. Insert Sample Student Records
+INSERT INTO students (name, email, course)
+VALUES
+('Rahul Sharma', 'rahul@example.com', 'Linux Administration'),
+('Priya Patil', 'priya@example.com', 'Cloud Computing'),
+('Amit Kumar', 'amit@example.com', 'DevOps');
+
+# 14. Display All Student Records
+SELECT * FROM students;
+
+# 15. Display Database List
+SHOW DATABASES;
+
+# 16. Display Tables
+SHOW TABLES;
+
+# 17. Describe Students Table
+DESCRIBE students;
+
+# 18. Verify Application User Permissions
+SHOW GRANTS FOR 'studentapp'@'localhost';
+
+# 19. Exit MySQL
+EXIT;
+
+# 20. Login Using Application User
+mysql -u studentapp -p student_portal
+
+# 21. Test Database Records
+SELECT * FROM students;
+
+# 22. Check MySQL Service
+sudo systemctl status mysqld
+
+# 23. Restart MySQL Service
+sudo systemctl restart mysqld
+
+# 24. Stop MySQL Service
+sudo systemctl stop mysqld
+
+# 25. Start MySQL Service
+sudo systemctl start mysqld
+
+# =====================================================
+# END OF MODULE 02
+# =====================================================
+

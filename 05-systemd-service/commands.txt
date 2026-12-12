@@ -1,0 +1,9 @@
+sudo systemctl daemon-reload
+
+sudo systemctl enable --now student-portal
+
+sudo systemctl status student-portal
+
+sudo journalctl -u student-portal -f
+
+sudo systemctl restart student-portal

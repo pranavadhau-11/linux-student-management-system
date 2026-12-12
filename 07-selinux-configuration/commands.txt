@@ -1,0 +1,11 @@
+# Check SELinux status
+getenforce
+
+# View SELinux status
+sestatus
+
+# Allow Apache network connections
+sudo setsebool -P httpd_can_network_connect 1
+
+# Verify Boolean
+getsebool httpd_can_network_connect

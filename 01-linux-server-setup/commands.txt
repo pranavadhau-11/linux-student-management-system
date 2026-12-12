@@ -1,0 +1,18 @@
+# Check RHEL version
+cat /etc/redhat-release
+
+# Update Linux
+sudo dnf update -y
+
+# Install required packages
+sudo dnf install -y httpd python3 python3-pip \
+python3-devel gcc mysql-devel \
+policycoreutils-python-utils firewalld wget
+
+# Start Apache and Firewall
+sudo systemctl enable --now httpd
+sudo systemctl enable --now firewalld
+
+# Verify services
+sudo systemctl status httpd
+sudo systemctl status firewalld

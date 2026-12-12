@@ -1,0 +1,25 @@
+
+[Unit]
+Description=Student Management Flask Application
+After=network.target mysqld.service
+Wants=mysqld.service
+
+[Service]
+Type=simple
+User=studentapp
+Group=studentapp
+
+WorkingDirectory=/opt/student-portal/app
+EnvironmentFile=/etc/student-portal.env
+
+ExecStart=/opt/student-portal/venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:8000 \
+    app:app
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+

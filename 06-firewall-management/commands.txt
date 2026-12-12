@@ -1,0 +1,11 @@
+# Check firewall status
+sudo systemctl status firewalld
+
+# Allow HTTP
+sudo firewall-cmd --permanent --add-service=http
+
+# Reload firewall
+sudo firewall-cmd --reload
+
+# Verify rules
+sudo firewall-cmd --list-services

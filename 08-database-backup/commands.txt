@@ -1,0 +1,86 @@
+
+# ==========================================
+# MODULE 08: MYSQL DATABASE BACKUP
+# Project: Linux Student Management System
+# OS: RHEL 9
+# ==========================================
+
+# 1. Check MySQL Service
+sudo systemctl status mysqld
+
+# 2. Check MySQL Version
+mysql --version
+
+# 3. Login to MySQL
+mysql -u root -p
+
+# 4. Verify Student Portal Database
+SHOW DATABASES;
+
+USE student_portal;
+
+# 5. View Student Records
+SELECT * FROM students;
+
+# 6. Exit MySQL
+EXIT;
+
+# 7. Create Backup Directory
+sudo mkdir -p /var/backups/student-portal
+
+# 8. Set Backup Directory Permissions
+sudo chown root:root /var/backups/student-portal
+sudo chmod 700 /var/backups/student-portal
+
+# 9. Create Database Backup Manually
+sudo mysqldump -u root -p student_portal > /tmp/student_portal_backup.sql
+
+# 10. Compress Backup File
+gzip /tmp/student_portal_backup.sql
+
+# 11. Move Backup to Backup Directory
+sudo mv /tmp/student_portal_backup.sql.gz /var/backups/student-portal/
+
+# 12. Verify Backup File
+sudo ls -lh /var/backups/student-portal/
+
+# 13. Check Backup File Size
+sudo du -sh /var/backups/student-portal/
+
+# 14. Execute Automated Backup Script
+sudo bash database-backup.sh
+
+# 15. Check Backup Files
+sudo ls -lh /var/backups/student-portal/
+
+# 16. View Backup Script Permissions
+ls -l database-backup.sh
+
+# 17. Give Execute Permission
+chmod +x database-backup.sh
+
+# 18. Restore Database from Backup
+# WARNING: Restore can overwrite existing database records.
+gunzip -c /var/backups/student-portal/student_portal_backup.sql.gz | mysql -u root -p student_portal
+
+# 19. Verify Restored Records
+mysql -u root -p -e "SELECT * FROM student_portal.students;"
+
+# 20. Check Disk Space
+df -h
+
+# 21. Check Backup Directory Usage
+sudo du -sh /var/backups/student-portal/
+
+# 22. View Backup Script
+cat database-backup.sh
+
+# 23. Troubleshoot MySQL Service
+sudo journalctl -u mysqld -n 50
+
+# 24. Check MySQL Process
+ps aux | grep mysqld
+
+# 25. Verify Backup Files
+sudo find /var/backups/student-portal/ -type f -name "*.gz"
+
