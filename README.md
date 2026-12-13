@@ -210,9 +210,7 @@ Through this project, I gained practical experience in:
 
 ## 11. Author
 
-**Name:** Your Name
-
-**GitHub:** https://github.com/YOUR-USERNAME
+**Name:** pranav adhau
 
 **Project:** Linux-Based Student Management System
 
