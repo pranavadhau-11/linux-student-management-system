@@ -4,7 +4,7 @@
 
 ## 1. Project Overview
 
-This project demonstrates the deployment of a Student Management System on RHEL 9 Linux using Python Flask, Apache HTTP Server, Gunicorn and MySQL.
+This project demonstrate the deployment of a Student Management System on RHEL 9 Linux using Python Flask, Apache HTTP Server, Gunicorn and MySQL.
 
 The application allows users to add student information and view student records through a web browser.
 
